@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- NEW FEATURE: Google Fonts for modern typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- NEW FEATURE: Dynamic background overlay based on weather -->
+    <div id="bgOverlay" class="bg-overlay"></div>
+
+    <div class="container">
+
+        <header class="app-header">
+            <h1>Weather App</h1>
+            <!-- NEW FEATURE: Live date and time display -->
+            <div id="dateTime" class="date-time"></div>
+        </header>
+
+        <div class="search-box">
+            <input
+                type="text"
+                id="city"
+                placeholder="Enter city name..."
+                autocomplete="off"
+            >
+            <!-- NEW FEATURE: Geolocation button -->
+            <button id="geoBtn" class="geo-btn" title="Use my location">&#9737;</button>
+            <button id="searchBtn">Search</button>
+        </div>
+
+        <!-- NEW FEATURE: Unit toggle (°C / °F) -->
+        <div class="unit-toggle">
+            <button id="unitBtn" class="unit-btn active-unit" data-unit="metric">°C</button>
+            <span class="unit-sep">|</span>
+            <button id="unitBtnF" class="unit-btn" data-unit="imperial">°F</button>
+        </div>
+
+        <p id="loading" class="loading-msg"></p>
+        <p id="error" class="error-msg"></p>
+
+        <div id="weatherCard" class="weather-card hidden">
+
+            <!-- NEW FEATURE: Weather condition badge -->
+            <div id="conditionBadge" class="condition-badge"></div>
+
+            <img id="weatherIcon" src="" alt="Weather Icon">
+
+            <h2 id="cityName"></h2>
+
+            <p id="temperature" class="temp-main"></p>
+
+            <p id="description" class="weather-desc"></p>
+
+            <!-- NEW FEATURE: Feels Like temperature -->
+            <p id="feelsLike" class="feels-like"></p>
+
+            <!-- NEW FEATURE: Min/Max temperature row -->
+            <div class="minmax-row">
+                <span id="tempMin"></span>
+                <span id="tempMax"></span>
+            </div>
+
+            <!-- NEW FEATURE: Stats grid — humidity, wind, visibility -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-icon">&#128167;</span>
+                    <span class="stat-label">Humidity</span>
+                    <span id="humidity" class="stat-value"></span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">&#127788;</span>
+                    <span class="stat-label">Wind</span>
+                    <span id="windSpeed" class="stat-value"></span>
+                </div>
+                <!-- NEW FEATURE: Visibility stat card -->
+                <div class="stat-card">
+                    <span class="stat-icon">&#128065;</span>
+                    <span class="stat-label">Visibility</span>
+                    <span id="visibility" class="stat-value"></span>
+                </div>
+            </div>
+
+            <!-- NEW FEATURE: Sunrise and Sunset times -->
+            <div class="sun-row">
+                <div class="sun-item">
+                    <span class="sun-icon">&#127751;</span>
+                    <span class="sun-label">Sunrise</span>
+                    <span id="sunrise" class="sun-time"></span>
+                </div>
+                <div class="sun-divider"></div>
+                <div class="sun-item">
+                    <span class="sun-icon">&#127752;</span>
+                    <span class="sun-label">Sunset</span>
+                    <span id="sunset" class="sun-time"></span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- NEW FEATURE: 5-day forecast section -->
+        <div id="forecastSection" class="forecast-section hidden">
+            <h3 class="forecast-title">5-Day Forecast</h3>
+            <div id="forecastCards" class="forecast-cards"></div>
+        </div>
+
+        <!-- Search history with clear button -->
+        <div id="historySection" class="history-section hidden">
+            <div class="history-header">
+                <span class="history-label">Recent Searches</span>
+                <!-- NEW FEATURE: Clear history button -->
+                <button id="clearHistoryBtn" class="clear-btn">Clear</button>
+            </div>
+            <ul id="history" class="history-list"></ul>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
